@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GatesTown Digital Co Presents Faith Poster Prompt Generator</title>
+
+<style>
+:root{
+  --lime:#78ff00;
+  --pink:#ff2aa3;
+  --black:#000;
+  --white:#fff;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,var(--black),#1a1a1a,var(--pink));
+  color:var(--white);
+}
+
+header{
+  text-align:center;
+  padding:40px 20px;
+  border-bottom:4px solid var(--lime);
+}
+
+header h1{
+  font-size:3.5rem;
+  font-weight:900;
+  margin:0 0 15px 0;
+  color:var(--lime);
+  letter-spacing:2px;
+}
+
+header p{
+  color:var(--pink);
+  font-size:2.5rem;
+  font-weight:700;
+  margin:0;
+}
+
+.container{
+  width:min(1200px,95%);
+  margin:auto;
+  padding:25px 0;
+}
+
+.section{
+  background:rgba(255,255,255,.08);
+  border:2px solid var(--lime);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:22px;
+}
+
+.section h2{
+  color:var(--pink);
+  margin-top:0;
+}
+
+.options{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:10px;
+}
+
+.option{
+  border:2px solid var(--white);
+  background:var(--black);
+  color:var(--white);
+  padding:12px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:.2s;
+  font-size:0.9rem;
+}
+
+.option:hover,
+.option.selected{
+  background:var(--lime);
+  color:var(--black);
+  border-color:var(--pink);
+}
+
+.custom-input{
+  display:none;
+  margin-top:12px;
+}
+
+input, textarea{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:2px solid var(--lime);
+  margin-top:10px;
+  font-size:1rem;
+}
+
+textarea{
+  min-height:240px;
+}
+
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+  margin:25px 0;
+}
+
+button.main{
+  background:var(--pink);
+  color:var(--white);
+  border:none;
+  padding:15px 22px;
+  border-radius:14px;
+  font-size:1rem;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button.main:hover{
+  background:var(--lime);
+  color:var(--black);
+}
+
+.output{
+  background:var(--white);
+  color:var(--black);
+  border-radius:18px;
+  padding:20px;
+  margin-top:25px;
+}
+
+.saved{
+  background:rgba(120,255,0,.15);
+  padding:15px;
+  border-radius:12px;
+  margin-top:15px;
+  white-space:pre-wrap;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+}
+
+footer a{
+  background:var(--lime);
+  color:var(--black);
+  padding:16px 25px;
+  border-radius:14px;
+  text-decoration:none;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>GatesTown Digital Co Presents...</h1>
+  <p>Faith Poster Prompt Generator</p>
+</header>
+
+<div class="container">
+
+<div class="section">
+<h2>Bible Verse Presets</h2>
+<select id="presetVerse" style="width:100%; padding:14px; border-radius:12px; border:2px solid var(--lime); margin-top:10px; font-size:1rem; cursor:pointer;">
+  <option value="">-- Select a Preset Verse --</option>
+  <option value="Psalm 46:5|God is within her, she will not fall; God will help her at break of day.">Psalm 46:5 - God is within her</option>
+  <option value="Proverbs 31:25|She is clothed with strength and dignity; she can laugh at the days to come.">Proverbs 31:25 - Strength and dignity</option>
+  <option value="Philippians 4:13|I can do all this through him who gives me strength.">Philippians 4:13 - All things through strength</option>
+  <option value="Psalm 27:1|The Lord is my light and my salvation—whom shall I fear?">Psalm 27:1 - The Lord is my light</option>
+  <option value="Jeremiah 29:11|For I know the plans I have for you, declares the Lord, plans for welfare and not for evil.">Jeremiah 29:11 - Plans for you</option>
+  <option value="Proverbs 3:5-6|Trust in the Lord with all your heart and lean not on your own understanding.">Proverbs 3:5-6 - Trust in the Lord</option>
+  <option value="Isaiah 40:31|But those who hope in the Lord will renew their strength.">Isaiah 40:31 - Renew their strength</option>
+  <option value="Romans 8:28|And we know that in all things God works for the good of those who love him.">Romans 8:28 - All things work for good</option>
+  <option value="Psalm 139:14|I praise you, for I am fearfully and wonderfully made.">Psalm 139:14 - Fearfully and wonderfully made</option>
+  <option value="1 John 4:7|Dear friends, let us love one another, for love comes from God.">1 John 4:7 - Love comes from God</option>
+  <option value="Deuteronomy 31:8|The Lord himself goes before you and will be with you; he will never leave you.">Deuteronomy 31:8 - He will be with you</option>
+  <option value="Psalm 91:11|For he will command his angels concerning you to guard you in all your ways.">Psalm 91:11 - His angels guard you</option>
+  <option value="Matthew 11:28|Come to me, all you who are weary and burdened, and I will give you rest.">Matthew 11:28 - I will give you rest</option>
+  <option value="Colossians 3:17|And whatever you do, whether in word or deed, do it all in the name of the Lord Jesus.">Colossians 3:17 - Do it all for the Lord</option>
+  <option value="Proverbs 22:6|Train up a child in the way they should go; even when old, they will not depart from it.">Proverbs 22:6 - Train up a child</option>
+  <option value="Psalm 23:1|The Lord is my shepherd, I lack nothing.">Psalm 23:1 - The Lord is my shepherd</option>
+  <option value="John 3:16|For God so loved the world that he gave his one and only Son.">John 3:16 - God so loved the world</option>
+  <option value="1 Peter 5:7|Cast all your anxiety on him because he cares for you.">1 Peter 5:7 - He cares for you</option>
+  <option value="Psalm 100:1|Make a joyful noise unto the Lord, all ye earth.">Psalm 100:1 - Make a joyful noise</option>
+  <option value="Proverbs 8:11|For wisdom is more precious than rubies, and nothing you desire can compare with her.">Proverbs 8:11 - Wisdom is precious</option>
+  <option value="Ephesians 3:20|Now to him who is able to do immeasurably more than all we ask or imagine.">Ephesians 3:20 - Immeasurably more</option>
+  <option value="Habakkuk 3:19|The Sovereign Lord is my strength; he makes my feet like the feet of a deer.">Habakkuk 3:19 - The Lord is my strength</option>
+  <option value="Proverbs 15:13|A happy heart makes the face cheerful, but heartache crushes the spirit.">Proverbs 15:13 - A happy heart</option>
+  <option value="Psalm 121:1-2|I lift up my eyes to the mountains—where does my help come from? My help comes from the Lord.">Psalm 121:1-2 - My help comes from the Lord</option>
+  <option value="Philippians 4:8|Finally, brothers and sisters, whatever is true, whatever is noble, whatever is right, think about such things.">Philippians 4:8 - Think on these things</option>
+</select>
+</div>
+
+<div class="section">
+<h2>Or Enter Custom Scripture</h2>
+<input id="verseRef" placeholder="Verse Reference Example: Psalm 46:5">
+<input id="verseText" placeholder="Verse Text Example: God is within her, she will not fall;">
+</div>
+
+<div id="generator"></div>
+
+<div class="controls">
+<button class="main" onclick="generatePrompt()">Generate Prompt</button>
+<button class="main" onclick="randomizeAll()">Randomize All</button>
+<button class="main" onclick="copyAll()">Copy All</button>
+<button class="main" onclick="resetAll()">Reset</button>
+<button class="main" onclick="savePrompt()">Save</button>
+</div>
+
+<div class="output">
+<h2>Your Final Prompt</h2>
+<textarea id="finalPrompt" readonly></textarea>
+</div>
+
+<div class="output">
+<h2>Saved Prompts</h2>
+<div id="savedPrompts"></div>
+</div>
+
+</div>
+
+<footer>
+<a href="https://gatestowndigitalco.com" target="_blank">Want More Generators</a>
+</footer>
+
+<script>
+const sections = {
+"Poster Style":[
+"Minimal profile portrait","Luxury faith lifestyle","Bratz-inspired faith girl","Soft glam devotional portrait","Modern elegance scripture portrait",
+"Editorial Christian poster","Pinterest scripture art","Glossy feminine faith poster","Prayer journal cover style","Christian wall art",
+"Bold sermon graphic","Elegant devotional quote","Magazine cover scripture","Soft luxury Bible verse art","Faith-based affirmation poster",
+"Urban glam scripture art","Minimal neutral Bible poster","High-fashion faith portrait","Inspirational social post","Digital product cover style",
+"Aesthetic devotional poster","Luxury brand faith poster","Contemporary worship art","Soft pastel scripture poster","Premium printable design"
+],
+"Subject":[
+"African American woman","Black teen girl","Black mother","Black grandmother","Black female CEO",
+"Black college student","Black church girl","Black creative entrepreneur","Black prayer warrior","Black soft-life woman",
+"Black fashion girl","Black beauty influencer","Black worship leader","Black journal girl","Black woman in peace",
+"Black woman with bold faith","Black woman in stillness","Black woman in prayer","Black woman glowing","Black woman standing strong",
+"Black woman entrepreneur","Black artist woman","Black spiritual teacher","Black woman of grace","Black queen of faith"
+],
+"Skin Tone":[
+"rich mahogany","deep espresso","golden brown","honey brown","warm caramel",
+"dark chocolate","cinnamon brown","bronze glow","cocoa brown","almond brown",
+"chestnut brown","maple brown","sun-kissed brown","mocha brown","deep bronze",
+"soft copper brown","warm walnut","glowing ebony","brown sugar","golden mocha",
+"radiant amber","deep sienna","warm umber","luminous mahogany","polished bronze"
+],
+"Hair Style":[
+"low bun","sleek ponytail","knotless braids","box braids","bohemian locs",
+"soft silk press","finger waves","pixie cut","curly afro puffs","high puff",
+"braided ponytail","cornrow ponytail","side-part bob","long straight hair","wand curls",
+"braided bun","twist out","Bantu knots","curly updo","deep wave hair",
+"slicked back bun","half-up style","crown braids","twisted edges","natural coils"
+],
+"Outfit":[
+"white hoodie","pink velour tracksuit","cream satin blouse","black blazer","gold dress",
+"denim jacket","soft knit sweater","luxury robe","church dress","white tank top",
+"graphic tee","faux fur shrug","silk camisole","modest jumpsuit","flowy blouse",
+"streetwear jacket","pink hoodie","neutral blazer","elegant off-shoulder top","faith-based casual outfit",
+"luxury cardigan","satin slip dress","oversized button-up","fitted bodysuit","vintage band tee"
+],
+"Accessories":[
+"gold hoop earrings","diamond hoop earrings","cross necklace","layered gold chains","thin gold bracelet",
+"oversized glasses","designer-inspired sunglasses","sparkly rings","pearl earrings","ankle bracelet",
+"gold watch","charm bracelet","statement earrings","gold studs","rhinestone hoops",
+"Bible in hand","prayer journal","coffee cup","flowers","glossy nails",
+"religious pendant","vintage brooch","beaded bracelets","silk scarf","luxury handbag"
+],
+"Pose":[
+"side profile with eyes closed","looking upward in peace","holding a glass near face","hands folded in prayer","cover girl pose",
+"looking over shoulder","chin lifted confidently","seated calmly","standing strong","holding Bible close",
+"touching sunglasses","hand near face","arms crossed confidently","soft smile forward","eyes closed in worship",
+"walking pose","portrait crop","head tilted softly","looking away peacefully","hands over heart",
+"leaning against wall","mid-laugh candid","hand in hair relaxed","full-body power stance","sitting cross-legged"
+],
+"Background Color":[
+"taupe beige","soft pink","hot pink","golden beige","cream",
+"white","black","lime green","blush rose","warm tan",
+"chocolate brown","soft peach","dusty mauve","ivory","champagne",
+"deep burgundy","pastel yellow","neutral gray","rose gold","soft lavender",
+"sage green","burnt orange","powder blue","warm terracotta","pale gold"
+],
+"Typography Style":[
+"large elegant serif","bold luxury serif","metallic gold serif","clean modern serif","soft white serif",
+"black editorial serif","high-fashion magazine font","minimal scripture type","classic devotional typography","oversized Bible verse title",
+"gold embossed typography","white luxury typography","pink glossy lettering","black and gold type","scripture poster font",
+"boutique wall-art font","soft feminine type","Pinterest quote font","bold Christian poster type","premium printable typography",
+"elegant flourished font","minimalist sans-serif","vintage spiritual script","contemporary faith font","luxury brand typography"
+],
+"Typography Color":[
+"white","black","metallic gold","hot pink","lime green",
+"cream","rose gold","champagne","deep brown","soft blush",
+"yellow gold","matte black","bright white","warm beige","copper",
+"ivory","bold red","soft lavender","charcoal","gold gradient",
+"silver shimmer","pearl white","warm bronze","deep plum","sage tone"
+],
+"Art Style":[
+"glossy digital illustration","luxury editorial illustration","soft vector portrait","airbrush glam art","Bratz-inspired illustration",
+"photorealistic digital painting","premium Etsy wall art","modern Christian poster art","high-gloss beauty campaign","soft devotional painting",
+"fashion magazine artwork","clean minimalist poster","painterly faith portrait","cinematic portrait art","social media quote graphic",
+"3D glossy illustration","luxury printable design","bold feminine digital art","high-detail portrait poster","faith-based commercial artwork",
+"watercolor blend technique","contemporary graphic art","digital collage style","fine art painting","modern illustration aesthetic"
+],
+"Mood":[
+"peaceful","confident","blessed","faith-filled","prayerful",
+"restored","bold","soft and feminine","healing","abundant",
+"protected","graceful","elevated","calm","powerful",
+"joyful","trusting","divine feminine","worshipful","unshaken",
+"serene","empowered","hopeful","contemplative","radiant"
+],
+"Lighting":[
+"soft studio lighting","golden hour glow","clean high-key lighting","warm devotional glow","glossy editorial light",
+"soft shadow lighting","bright beauty lighting","cinematic glow","subtle halo glow","luxury portrait lighting",
+"gentle sunrise light","smooth skin highlights","warm spotlight","soft gradient light","natural soft light",
+"pink studio lighting","gold shimmer lighting","minimal clean lighting","magazine cover lighting","polished digital glow",
+"warm window light","dreamy diffused light","professional studio setup","golden rim lighting","ethereal glow effect"
+],
+"Special Elements":[
+"sunflowers","roses","Bible","cross necklace","prayer journal",
+"wine glass","coffee cup","butterflies","gold sparkles","soft clouds",
+"dove symbolism","light rays","floral crown","scripture scroll","glowing aura",
+"checker floor","glossy nails","designer glasses","gold jewelry","faith quote overlay",
+"candles","feathers","pearl details","diamond sparkles","celestial elements"
+]
+};
+
+const generator = document.getElementById("generator");
+let selected = {};
+
+Object.entries(sections).forEach(([title, options])=>{
+  selected[title] = "";
+
+  const div = document.createElement("div");
+  div.className = "section";
+  div.innerHTML = `<h2>${title}</h2><div class="options"></div>`;
+
+  const grid = div.querySelector(".options");
+
+  options.forEach(option=>{
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = option;
+    btn.onclick = () => {
+      div.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selected[title] = option;
+      const customInput = div.querySelector(".custom-input");
+      customInput.style.display = "none";
+      customInput.value = "";
+    };
+    grid.appendChild(btn);
+  });
+
+  const otherBtn = document.createElement("button");
+  otherBtn.className = "option";
+  otherBtn.textContent = "Other";
+
+  const customInput = document.createElement("input");
+  customInput.className = "custom-input";
+  customInput.placeholder = `Enter your own ${title}`;
+
+  otherBtn.onclick = () => {
+    div.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
+    otherBtn.classList.add("selected");
+    customInput.style.display = "block";
+    customInput.focus();
+    selected[title] = customInput.value;
+  };
+
+  customInput.addEventListener("input", () => {
+    selected[title] = customInput.value;
+  });
+
+  grid.appendChild(otherBtn);
+  div.appendChild(customInput);
+  generator.appendChild(div);
+});
+
+function generatePrompt(){
+  const verseRef = document.getElementById("verseRef").value || "[VERSE REFERENCE]";
+  const verseText = document.getElementById("verseText").value || "[VERSE TEXT]";
+
+  const prompt = `
+Create a high-quality vertical faith-inspired scripture poster for social media, Pinterest, printable wall art, and digital products.
+
+SCRIPTURE:
+Use the exact Bible verse reference: "${verseRef}"
+Use the exact Bible verse text: "${verseText}"
+
+DESIGN DIRECTION:
+Poster Style: ${selected["Poster Style"] || "[POSTER STYLE]"}
+Subject: ${selected["Subject"] || "[SUBJECT]"}
+Skin Tone: ${selected["Skin Tone"] || "[SKIN TONE]"}
+Hair Style: ${selected["Hair Style"] || "[HAIR STYLE]"}
+Outfit: ${selected["Outfit"] || "[OUTFIT]"}
+Accessories: ${selected["Accessories"] || "[ACCESSORIES]"}
+Pose: ${selected["Pose"] || "[POSE]"}
+Background Color: ${selected["Background Color"] || "[BACKGROUND COLOR]"}
+Typography Style: ${selected["Typography Style"] || "[TYPOGRAPHY STYLE]"}
+Typography Color: ${selected["Typography Color"] || "[TYPOGRAPHY COLOR]"}
+Art Style: ${selected["Art Style"] || "[ART STYLE]"}
+Mood: ${selected["Mood"] || "[MOOD]"}
+Lighting: ${selected["Lighting"] || "[LIGHTING]"}
+Special Elements: ${selected["Special Elements"] || "[SPECIAL ELEMENTS]"}
+
+LAYOUT:
+Place the scripture reference large at the top using beautiful readable typography. Place the verse text centered beneath it. Keep the portrait in the lower half of the design with strong visual balance, clean spacing, and a premium inspirational poster layout.
+
+QUALITY:
+Glossy, polished, high-detail, feminine, faith-filled, elegant, modern, social-media ready, printable, no watermark, no logos, no random extra text.
+`;
+
+  document.getElementById("finalPrompt").value = prompt.trim();
+}
+
+function randomizeAll(){
+  Object.entries(sections).forEach(([title, options], index)=>{
+    const random = options[Math.floor(Math.random()*options.length)];
+    selected[title] = random;
+
+    const sectionDiv = generator.children[index];
+    sectionDiv.querySelectorAll(".option").forEach(btn=>{
+      btn.classList.toggle("selected", btn.textContent === random);
+    });
+
+    const customInput = sectionDiv.querySelector(".custom-input");
+    customInput.style.display = "none";
+    customInput.value = "";
+  });
+
+  generatePrompt();
+}
+
+function copyAll(){
+  generatePrompt();
+  const text = document.getElementById("finalPrompt");
+  text.select();
+  document.execCommand("copy");
+  alert("Prompt copied!");
+}
+
+function resetAll(){
+  selected = {};
+  Object.keys(sections).forEach(key=>selected[key]="");
+  document.querySelectorAll(".option").forEach(btn=>btn.classList.remove("selected"));
+  document.querySelectorAll(".custom-input").forEach(input=>{
+    input.style.display = "none";
+    input.value = "";
+  });
+  document.getElementById("verseRef").value = "";
+  document.getElementById("verseText").value = "";
+  document.getElementById("finalPrompt").value = "";
+}
+
+function savePrompt(){
+  generatePrompt();
+  const prompt = document.getElementById("finalPrompt").value;
+  if(!prompt){
+    alert("Generate a prompt first.");
+    return;
+  }
+  const saved = document.createElement("div");
+  saved.className = "saved";
+  saved.textContent = prompt;
+  document.getElementById("savedPrompts").prepend(saved);
+}
+
+document.getElementById("presetVerse").addEventListener("change", function(){
+  if(this.value){
+    const [ref, text] = this.value.split("|");
+    document.getElementById("verseRef").value = ref;
+    document.getElementById("verseText").value = text;
+  }
+});
+</script>
+
+</body>
+</html>
